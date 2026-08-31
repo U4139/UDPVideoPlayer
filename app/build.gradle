@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.udpvideo'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.udpvideo"
+        minSdk 21
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 使用调试签名，保证无需额外配置即可安装
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // DocumentFile：用于 SAF 目录选择后遍历 U 盘等外部存储目录
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+}

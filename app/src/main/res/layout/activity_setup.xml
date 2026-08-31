@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000"
+    android:gravity="center"
+    android:padding="32dp">
+
+    <!-- 品牌文字 Logo -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="JIANSHAN"
+        android:textColor="#FFFFFF"
+        android:textSize="42sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.15"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="UDP 视频播放器"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="请在 5 秒内确认配置"
+        android:textColor="#FF9800"
+        android:textSize="16sp"
+        android:layout_marginBottom="32dp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:text="远端IP地址"
+            android:textColor="#CCCCCC"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/edit_ip"
+            android:layout_width="260dp"
+            android:layout_height="48dp"
+            android:inputType="text"
+            android:singleLine="true"
+            android:hint="例如 192.168.1.100"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#666666"
+            android:textSize="18sp"
+            android:background="@drawable/edit_bg" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:text="远端回传端口"
+            android:textColor="#CCCCCC"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/edit_remote_port"
+            android:layout_width="260dp"
+            android:layout_height="48dp"
+            android:hint="例如 9000"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#666666"
+            android:textSize="18sp"
+            android:background="@drawable/edit_bg" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:text="本地监听端口"
+            android:textColor="#CCCCCC"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/edit_listen_port"
+            android:layout_width="260dp"
+            android:layout_height="48dp"
+            android:hint="例如 8888"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#666666"
+            android:textSize="18sp"
+            android:background="@drawable/edit_bg" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:text="视频根目录"
+            android:textColor="#CCCCCC"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/edit_video_root"
+            android:layout_width="170dp"
+            android:layout_height="48dp"
+            android:inputType="text"
+            android:singleLine="true"
+            android:hint="点击右侧按钮选择"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#666666"
+            android:textSize="14sp"
+            android:background="@drawable/edit_bg" />
+
+        <Button
+            android:id="@+id/btn_pick_dir"
+            android:layout_width="80dp"
+            android:layout_height="48dp"
+            android:text="选择"
+            android:textSize="14sp"
+            android:textColor="#000000"
+            android:background="@drawable/btn_bg"
+            android:layout_marginLeft="10dp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="410dp"
+        android:layout_height="wrap_content"
+        android:text="媒体文件直接放在所选目录内，命名 001.* ~ 099.*（最多99路，支持mp4/jpg/png等），点击右侧按钮可直接选择到01文件夹，UDP发送 PLAY 001 播放"
+        android:textColor="#888888"
+        android:textSize="12sp"
+        android:layout_marginBottom="16dp" />
+
+    <CheckBox
+        android:id="@+id/check_debug"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="显示调试信息（IP/端口/播放状态，仅调试使用）"
+        android:textColor="#CCCCCC"
+        android:textSize="14sp"
+        android:buttonTint="#FFB300"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btn_ok"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
+        android:text="确认并启动"
+        android:textSize="18sp"
+        android:textColor="#000000"
+        android:background="@drawable/btn_bg"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:id="@+id/countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="将在 5 秒后自动进入"
+        android:textColor="#FF9800"
+        android:textSize="16sp" />
+
+</LinearLayout>

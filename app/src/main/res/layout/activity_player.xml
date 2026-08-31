@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:keepScreenOn="true">
+
+    <!-- 视频显示层，空闲时保持纯黑 -->
+    <SurfaceView
+        android:id="@+id/surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible" />
+
+    <!-- 黑色覆盖层：停止/播放结束时显示，强制覆盖 SurfaceView 最后一帧，实现纯黑屏 -->
+    <View
+        android:id="@+id/black_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="visible" />
+
+    <!-- 图片显示层，播放图片时显示，播放视频时隐藏 -->
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <!-- 顶部状态提示（仅调试使用，是否显示由设置页的调试开关控制） -->
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:padding="8dp"
+        android:textColor="#55FFFFFF"
+        android:textSize="12sp"
+        android:background="#33000000"
+        android:visibility="gone"
+        android:text="等待控制命令…" />
+
+    <!-- 息屏覆盖层：发送"2"时显示，纯黑覆盖全部内容，配合亮度置0实现无信号效果 -->
+    <View
+        android:id="@+id/screen_off_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone" />
+
+</FrameLayout>
